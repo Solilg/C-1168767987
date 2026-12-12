@@ -34,12 +34,16 @@
   .b-wa{background:#25d366;color:#fff}
 
   .portada{background:
-      linear-gradient(90deg,rgba(15,47,87,.97) 0%,rgba(15,47,87,.88) 42%,rgba(15,47,87,.25) 70%,rgba(116,172,223,.05) 100%),
-      url(img/cristina-balcon.jpg) right 35% / auto 125% no-repeat,
-      linear-gradient(135deg,var(--azul),var(--celeste));color:#fff;position:relative;overflow:hidden}
+      radial-gradient(circle at 80% 30%,rgba(116,172,223,.35),transparent 55%),
+      linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;position:relative;overflow:hidden}
   .credito{position:absolute;right:.8rem;bottom:.5rem;z-index:2;font-size:.68rem;color:rgba(255,255,255,.75)}
   .credito a{color:inherit}
-  .logo-portada{width:190px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);margin-bottom:1.2rem}
+  .logo-portada{width:150px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));margin-bottom:1rem}
+  .foto-cfk{position:relative;align-self:stretch;min-height:480px;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4);border:6px solid #fff;outline:6px solid var(--celeste)}
+  .foto-cfk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
+  .foto-cfk figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.2rem 1rem;background:linear-gradient(transparent,rgba(15,47,87,.9));font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em}
+  .foto-cfk figcaption small{display:block;font-family:Inter,sans-serif;font-size:.68rem;text-transform:none;letter-spacing:0;color:#c4d0e2}
+  .foto-cfk figcaption a{color:inherit}
   .patria{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--azul);font-weight:800;padding:.3rem .9rem;border-radius:999px;font-size:.82rem;margin-left:.4rem}
   .bandera{display:inline-block;width:22px;height:15px;border-radius:3px;background:linear-gradient(var(--celeste) 33.3%,#fff 33.3% 66.6%,var(--celeste) 66.6%);box-shadow:0 0 0 1px rgba(15,47,87,.25);position:relative}
   .bandera::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ambar)}
@@ -89,6 +93,9 @@
   .confianza b{display:block;color:var(--azul);font-size:1.05rem;margin:.3rem 0}
   .confianza p{color:#5b6576;font-size:.93rem}
 
+  .polo{background:var(--celeste2)}
+  .polo .seccion{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:center}
+  .polo img{width:220px;background:#fff;border-radius:50%;padding:14px;box-shadow:0 14px 30px rgba(15,47,87,.15)}
   .pedido{background:var(--azul);color:#fff}
   .pedido .seccion{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
   .pedido h2{color:#fff}
@@ -113,11 +120,13 @@
     nav{display:none}
     .marca small{display:none}
     .portada .dentro,.pedido .seccion{grid-template-columns:1fr}
-    .portada{background:linear-gradient(180deg,rgba(15,47,87,.75),rgba(15,47,87,.93)),url(img/cristina-balcon.jpg) center 20%/cover}
+    .foto-cfk{min-height:420px}
     .tira .tres{grid-template-columns:1fr}
     .patria{margin:.5rem 0 0}
     .servicios,.confianza{grid-template-columns:1fr}
     .pasos{grid-template-columns:1fr 1fr}
+    .polo .seccion{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.5rem}
+    .polo img{width:170px}
   }
 </style>
 </head>
@@ -125,7 +134,7 @@
 
 <header>
   <div class="barra">
-    <a class="marca" href="#"><img src="img/logo.png" alt="Logo Servicios de Javier Tassi"><span><b>Javier Tassi</b><small>Servicios domiciliarios</small></span></a>
+    <a class="marca" href="#"><img src="img/logo.svg" alt="Logo Servicios de Javier Tassi"><span><b>Javier Tassi</b><small>Servicios domiciliarios</small></span></a>
     <nav><a href="#servicios">Servicios</a><a href="#como">Cómo trabajo</a><a href="#pedido">Pedir visita</a></nav>
     <a class="wa-top" href="https://wa.me/5491168767987" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -134,7 +143,7 @@
 <section class="portada">
   <div class="dentro">
     <div>
-      <img class="logo-portada" src="img/logo.png" alt="Servicios de Javier Tassi">
+      <img class="logo-portada" src="img/logo.svg" alt="Servicios de Javier Tassi">
       <div><span class="chip">📍 General Rodríguez y alrededores</span><span class="patria"><i class="bandera"></i>Nacional y popular</span></div>
       <h1>Plomería, gas y <span>electricidad</span> en tu casa</h1>
       <p>Un solo técnico para los arreglos e instalaciones de tu hogar. Contame qué pasa por WhatsApp y coordinamos la visita.</p>
@@ -143,9 +152,11 @@
         <a class="boton b-borde" href="https://wa.me/5491168767987" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
-    <div></div>
+    <figure class="foto-cfk">
+      <img src="img/cristina-balcon.jpg" alt="Cristina Fernández de Kirchner saludando desde el balcón de la Casa Rosada">
+      <figcaption>Con la camiseta puesta 💙🤍<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:CFK_saluda_al_p%C3%BAblico_en_Casa_Rosada_02.jpg" target="_blank" rel="noopener">Casa Rosada</a>, CC BY-SA 2.0</small></figcaption>
+    </figure>
   </div>
-  <span class="credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:CFK_saluda_al_p%C3%BAblico_en_Casa_Rosada_02.jpg" target="_blank" rel="noopener">Casa Rosada</a>, CC BY-SA 2.0</span>
 </section>
 
 <div class="tira">
@@ -174,6 +185,17 @@
   <div class="seccion">
     <h2>¿Se te rompió algo? Mandame una foto</h2>
     <a class="boton" style="background:var(--azul);color:#fff" href="https://wa.me/5491168767987?text=Hola%20Javier!%20Te%20escribo%20por%20un%20arreglo" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </div>
+</section>
+
+<section class="polo">
+  <div class="seccion">
+    <img src="img/polo-productivo.png" alt="Logo del Polo Productivo Cristina Fernández de Kirchner">
+    <div>
+      <span class="rotulo">Experiencia que se enseña</span>
+      <h2>Profesor de electricidad en el Polo Productivo</h2>
+      <p class="bajada">Javier es profesor de los talleres de electricidad del <b>Polo Productivo Cristina Fernández de Kirchner</b>, donde comparte su oficio con vecinos que se capacitan para trabajar. Esa misma dedicación es la que pone en cada trabajo en tu casa.</p>
+    </div>
   </div>
 </section>
 
