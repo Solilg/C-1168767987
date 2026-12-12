@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--azul:#12284a;--azul2:#1d3d6b;--ambar:#f2a71b;--ambar2:#ffcf6b;--agua:#2f9bd6;--gas:#e2552d;--luz:#f2c21b;--gris:#f2f4f7;--texto:#1d2430}
+  :root{--azul:#0f2f57;--azul2:#1a4a80;--ambar:#f6b40e;--ambar2:#ffd36b;--celeste:#74acdf;--celeste2:#d9ebf8;--agua:#2f9bd6;--gas:#e2552d;--luz:#f2c21b;--gris:#f2f4f7;--texto:#1d2430}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
   a{color:inherit}
   h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.02;text-transform:uppercase;letter-spacing:.01em}
 
-  header{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+  header{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2);border-top:6px solid;border-image:linear-gradient(90deg,var(--celeste) 33.3%,#fff 33.3% 66.6%,var(--celeste) 66.6%) 1}
+  .marca img{height:44px;width:auto;background:#fff;border-radius:8px;padding:2px}
   .barra{max-width:1150px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem}
   .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none}
   .marca .ico{width:40px;height:40px;border-radius:10px;background:var(--ambar);display:grid;place-items:center;font-size:1.3rem}
@@ -33,12 +34,23 @@
   .b-wa{background:#25d366;color:#fff}
 
   .portada{background:
-      radial-gradient(circle at 85% 20%,rgba(242,167,27,.25),transparent 40%),
-      linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);color:#fff;position:relative;overflow:hidden}
-  .portada::after{content:"";position:absolute;inset:0;opacity:.07;
+      linear-gradient(90deg,rgba(15,47,87,.97) 0%,rgba(15,47,87,.88) 42%,rgba(15,47,87,.25) 70%,rgba(116,172,223,.05) 100%),
+      url(img/cristina-balcon.jpg) right 35% / auto 125% no-repeat,
+      linear-gradient(135deg,var(--azul),var(--celeste));color:#fff;position:relative;overflow:hidden}
+  .credito{position:absolute;right:.8rem;bottom:.5rem;z-index:2;font-size:.68rem;color:rgba(255,255,255,.75)}
+  .credito a{color:inherit}
+  .logo-portada{width:190px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);margin-bottom:1.2rem}
+  .patria{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--azul);font-weight:800;padding:.3rem .9rem;border-radius:999px;font-size:.82rem;margin-left:.4rem}
+  .bandera{display:inline-block;width:22px;height:15px;border-radius:3px;background:linear-gradient(var(--celeste) 33.3%,#fff 33.3% 66.6%,var(--celeste) 66.6%);box-shadow:0 0 0 1px rgba(15,47,87,.25);position:relative}
+  .bandera::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ambar)}
+  .tira{max-width:1150px;margin:-2.5rem auto 0;padding:0 1.1rem;position:relative;z-index:3}
+  .tira .tres{grid-template-columns:repeat(3,1fr)}
+  .tira .tres div{background:#fff;border:0;box-shadow:0 12px 30px rgba(15,47,87,.15);color:var(--azul)}
+  .tira .tres small{color:#5b6576}
+  .portada::after{content:"";position:absolute;inset:0;opacity:.04;
     background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px}
-  .portada .dentro{max-width:1150px;margin:auto;padding:5rem 1.1rem 6rem;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;position:relative;z-index:1}
-  .chip{display:inline-block;background:rgba(242,167,27,.18);color:var(--ambar2);border:1px solid rgba(242,167,27,.4);padding:.3rem .8rem;border-radius:999px;font-weight:600;font-size:.82rem}
+  .portada .dentro{max-width:1150px;margin:auto;padding:4rem 1.1rem 6rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative;z-index:1}
+  .chip{display:inline-block;background:rgba(116,172,223,.2);color:#fff;border:1px solid rgba(116,172,223,.6);padding:.3rem .8rem;border-radius:999px;font-weight:600;font-size:.82rem}
   .portada h1{font-size:clamp(2.8rem,7vw,5.2rem);margin:1rem 0}
   .portada h1 span{color:var(--ambar)}
   .portada p{font-size:1.15rem;color:#d6e0ee;max-width:560px;margin-bottom:2rem}
@@ -62,7 +74,7 @@
   .serv li{padding-left:1.6rem;position:relative;color:#3d4757}
   .serv li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:800}
 
-  .franja{background:var(--ambar);color:var(--azul)}
+  .franja{background:linear-gradient(90deg,var(--celeste),#9cc6ea);color:var(--azul)}
   .franja .seccion{padding:3rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
   .franja h2{color:var(--azul);margin:0}
 
@@ -101,6 +113,9 @@
     nav{display:none}
     .marca small{display:none}
     .portada .dentro,.pedido .seccion{grid-template-columns:1fr}
+    .portada{background:linear-gradient(180deg,rgba(15,47,87,.75),rgba(15,47,87,.93)),url(img/cristina-balcon.jpg) center 20%/cover}
+    .tira .tres{grid-template-columns:1fr}
+    .patria{margin:.5rem 0 0}
     .servicios,.confianza{grid-template-columns:1fr}
     .pasos{grid-template-columns:1fr 1fr}
   }
@@ -110,7 +125,7 @@
 
 <header>
   <div class="barra">
-    <a class="marca" href="#"><span class="ico">🔧</span><span><b>Javier Tassi</b><small>Servicios domiciliarios</small></span></a>
+    <a class="marca" href="#"><img src="img/logo.png" alt="Logo Servicios de Javier Tassi"><span><b>Javier Tassi</b><small>Servicios domiciliarios</small></span></a>
     <nav><a href="#servicios">Servicios</a><a href="#como">Cómo trabajo</a><a href="#pedido">Pedir visita</a></nav>
     <a class="wa-top" href="https://wa.me/5491168767987" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -119,7 +134,8 @@
 <section class="portada">
   <div class="dentro">
     <div>
-      <span class="chip">📍 General Rodríguez y alrededores</span>
+      <img class="logo-portada" src="img/logo.png" alt="Servicios de Javier Tassi">
+      <div><span class="chip">📍 General Rodríguez y alrededores</span><span class="patria"><i class="bandera"></i>Nacional y popular</span></div>
       <h1>Plomería, gas y <span>electricidad</span> en tu casa</h1>
       <p>Un solo técnico para los arreglos e instalaciones de tu hogar. Contame qué pasa por WhatsApp y coordinamos la visita.</p>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap">
@@ -127,13 +143,18 @@
         <a class="boton b-borde" href="https://wa.me/5491168767987" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
-    <div class="tres">
-      <div><i style="background:rgba(47,155,214,.25)">💧</i><span><b>Plomería</b><small>Pérdidas, griferías, tanques</small></span></div>
-      <div><i style="background:rgba(226,85,45,.25)">🔥</i><span><b>Gas</b><small>Artefactos e instalaciones</small></span></div>
-      <div><i style="background:rgba(242,194,27,.25)">⚡</i><span><b>Electricidad</b><small>Tableros, tomas, iluminación</small></span></div>
-    </div>
+    <div></div>
   </div>
+  <span class="credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:CFK_saluda_al_p%C3%BAblico_en_Casa_Rosada_02.jpg" target="_blank" rel="noopener">Casa Rosada</a>, CC BY-SA 2.0</span>
 </section>
+
+<div class="tira">
+  <div class="tres">
+    <div><i style="background:rgba(116,172,223,.25)">💧</i><span><b>Plomería</b><small>Pérdidas, griferías, tanques</small></span></div>
+    <div><i style="background:rgba(246,180,14,.25)">🔥</i><span><b>Gas</b><small>Artefactos e instalaciones</small></span></div>
+    <div><i style="background:rgba(15,47,87,.12)">⚡</i><span><b>Electricidad</b><small>Tableros, tomas, iluminación</small></span></div>
+  </div>
+</div>
 
 <section class="seccion" id="servicios">
   <span class="rotulo">Servicios</span>
@@ -205,6 +226,7 @@
   <b>Javier Tassi</b><br>
   Plomería · Gas · Electricidad — Servicios domiciliarios en General Rodríguez<br>
   WhatsApp: 11 6876-7987<br><br>
+  <small>Foto de portada: Casa Rosada (Presidencia de la Nación), CC BY-SA 2.0, vía Wikimedia Commons</small><br>
   <small>Página de muestra · Diseño: Sol</small>
 </footer>
 
